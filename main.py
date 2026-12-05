@@ -7,7 +7,7 @@ from llm.gemini import rag
 
 import streamlit as st
 
-st.title("TSure - Resume Bot for Tushar")
+st.title("TusharGPT", text_alignment="center")
 with st.expander("⚠️ Disclaimer"):
     st.write("I am an AI-powered digital representation of Tushar Malankiya, designed to answer questions about his background, education, professional experience, technical skills, and projects. My responses are generated using the information available in my knowledge base and may not always reflect the latest updates or complete details. I strive to provide accurate and relevant information, but responses should not be considered an official verification of qualifications, experience, or achievements. If certain information is unavailable or unclear, I will acknowledge it rather than make assumptions. For accurate, updated, or official information, please contact Tushar directly.")
 

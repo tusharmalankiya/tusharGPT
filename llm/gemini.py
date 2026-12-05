@@ -2,11 +2,13 @@ import os
 from google import genai
 from database.queries import retrive
 # from faiss_core.config import retrieve_context
+import streamlit as st
 
 with open("context/system_prompt.txt", "r", encoding="utf-8") as file:
     system_prompt = file.read()
 
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+# client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+client = genai.Client(api_key=st.secrets['GEMINI_API_KEY']);
 
 
 def model(query, context):
