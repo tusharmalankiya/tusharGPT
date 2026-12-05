@@ -3,7 +3,7 @@ google-genai==3.7.0
 numpy==2.5.5
 openai==3.63.0
 pandas==3.1.2
-psycopg2==2.9.13
+psycopg2-binary==2.9.13
 pypdf==7.2.0
 python-dotenv==1.2.4
 streamlit==1.68.0
