@@ -49,7 +49,7 @@ def refine_query(query, chat_history):
             input=query,
         generation_config={
             'temperature': 0.5,
-            'max_output_tokens': 500,
+            'max_output_tokens': 4097,
             'thinking_level': 'medium',
         }
             # stream=True,
