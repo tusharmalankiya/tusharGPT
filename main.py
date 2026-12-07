@@ -1,10 +1,11 @@
 from dotenv import load_dotenv
 load_dotenv()
 # from llm.local import rag
-from llm.gemini import rag
+from llm.gemini import rag, refine_query
+from database.queries import save_conversation
 # from llm.gemini import faiss_rag as rag
 # from llm.local import faiss_rag as rag
-
+import uuid
 import streamlit as st
 
 st.title("TusharGPT", text_alignment="center")
@@ -37,6 +38,12 @@ if "messages" not in st.session_state:
         """
         message_placeholder.markdown(message)
 
+if 'history' not in st.session_state:
+    st.session_state['history'] = []
+
+if 'uuid' not in st.session_state:
+    st.session_state['uuid'] = str(uuid.uuid4())
+
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
@@ -52,7 +59,10 @@ if user_query := st.chat_input("Ask me"):
         with st.chat_message('assistant'):
             response_placeholder = st.empty()
 
-            streamer = iter(rag(user_query))
+            with st.empty():
+                with st.spinner("Comprehending..."):
+                    refined_query = refine_query(user_query, st.session_state['history'][-3:])
+            streamer = iter(rag(refined_query))
             response = ""
 
             # vanish spinner completely when not required
@@ -70,7 +80,10 @@ if user_query := st.chat_input("Ask me"):
                 for chunk in streamer:
                     response += chunk
                     response_placeholder.markdown(response)
-            
+
+        st.session_state.history.append((refined_query, response))
+        # id = st.session_state['uuid']
+        save_conversation(st.session_state['uuid'], refined_query, response)
         st.session_state.messages.append({'role': 'assistant', 'content': response})
     except Exception as e:
         st.error(f"Oops! I malfunctioned. Due to: {e}")

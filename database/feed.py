@@ -21,6 +21,7 @@ with get_db_connection() as conn:
     with conn.cursor() as cur:
         cur.execute("CREATE EXTENSION IF NOT EXISTS vector")
         cur.execute("CREATE TABLE IF NOT EXISTS notes (id BIGSERIAL PRIMARY KEY,content TEXT NOT NULL,embedding vector(768))")
+        cur.execute("CREATE TABLE IF NOT EXISTS conversations (id BIGSERIAL PRIMARY KEY, conversion_id TEXT NOT NULL, user_query TEXT NOT NULL, bot_reply TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())")
         print('table created')
         for line_num, line in enumerate(text_list):
             if not line:
