@@ -22,7 +22,7 @@ def model(query, context):
         generation_config={
             'temperature': 0.5,
             'max_output_tokens': 500,
-            'thinking_level': 'low',
+            'thinking_level': 'medium',
         }
     )
 
@@ -50,7 +50,7 @@ def refine_query(query, chat_history):
         generation_config={
             'temperature': 0.5,
             'max_output_tokens': 500,
-            'thinking_level': 'low',
+            'thinking_level': 'medium',
         }
             # stream=True,
         )
